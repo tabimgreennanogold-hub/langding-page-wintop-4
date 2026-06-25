@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wintop - Giải Pháp Dinh Dưỡng Vàng Cho Cả Gia Đình Việt</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBlue: {
+                            light: '#1E62B5',
+                            DEFAULT: '#0A438F',
+                            dark: '#052D63',
+                        },
+                        brandGold: {
+                            light: '#F5D365',
+                            DEFAULT: '#F2994A',
+                            dark: '#D97706',
+                        },
+                        brandTeal: '#0EA5E9'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Lucky Wheel Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(3600deg); }
+        }
+        .spinning {
+            animation: spin 5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- TOP BAR CHÀO MỪNG -->
+    <div class="bg-brandBlue-dark text-white text-xs py-2 px-4 text-center font-medium tracking-wider flex items-center justify-center gap-2">
+        <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        WINTOP - TOP 5 THƯƠNG HIỆU HÀNG ĐẦU CHÂU Á 2024 • HOTLINE TƯ VẤN: 1900 6093
+    </div>
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo Brand -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="h-12 w-12 bg-gradient-to-tr from-brandBlue to-brandBlue-light rounded-full flex items-center justify-center shadow-lg shadow-brandBlue/20 border-2 border-brandGold">
+                    <span class="text-white font-extrabold text-lg tracking-tight">WT</span>
+                </div>
+                <div>
+                    <span class="text-2xl font-black tracking-tight text-brandBlue">WINTOP</span>
+                    <span class="block text-[9px] font-semibold text-brandGold uppercase tracking-widest -mt-1">Dinh dưỡng hoàn hảo</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#trang-chu" class="text-slate-600 hover:text-brandBlue font-medium transition-colors">Trang chủ</a>
+                <a href="#ve-chung-toi" class="text-slate-600 hover:text-brandBlue font-medium transition-colors">Giới thiệu</a>
+                <a href="#san-pham" class="text-slate-600 hover:text-brandBlue font-medium transition-colors">Giải pháp dinh dưỡng</a>
+                <a href="#hoat-hinh" class="text-slate-600 hover:text-brandBlue font-medium transition-colors">Biệt đội siêu anh hùng</a>
+                <a href="#tin-tuc" class="text-slate-600 hover:text-brandBlue font-medium transition-colors">Tin tức & Sự kiện</a>
+            </nav>
+
+            <!-- CTA & Mobile Menu Button -->
+            <div class="flex items-center gap-4">
+                <a href="#tu-van" class="hidden lg:inline-flex items-center gap-2 bg-gradient-to-r from-brandBlue to-brandBlue-light text-white px-5 py-2.5 rounded-full font-semibold shadow-md hover:shadow-lg hover:shadow-brandBlue/30 transition-all transform hover:-translate-y-0.5">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i> Đăng Ký Tư Vấn
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:text-brandBlue transition-colors focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-3 shadow-inner">
+            <a href="#trang-chu" class="block text-slate-700 hover:text-brandBlue font-medium py-2">Trang chủ</a>
+            <a href="#ve-chung-toi" class="block text-slate-700 hover:text-brandBlue font-medium py-2">Giới thiệu</a>
+            <a href="#san-pham" class="block text-slate-700 hover:text-brandBlue font-medium py-2">Giải pháp dinh dưỡng</a>
+            <a href="#hoat-hinh" class="block text-slate-700 hover:text-brandBlue font-medium py-2">Biệt đội siêu anh hùng</a>
+            <a href="#tin-tuc" class="block text-slate-700 hover:text-brandBlue font-medium py-2">Tin tức & Sự kiện</a>
+            <div class="pt-2 border-t border-slate-100">
+                <a href="#tu-van" class="w-full flex items-center justify-center gap-2 bg-brandBlue text-white py-3 rounded-xl font-semibold">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i> Nhận Tư Vấn Miễn Phí
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO BANNER SECTION -->
+    <section id="trang-chu" class="relative bg-gradient-to-br from-brandBlue-dark via-brandBlue to-brandBlue-light text-white py-20 lg:py-28 overflow-hidden">
+        <!-- Background decorative patterns -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-brandGold/30 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-brandTeal/20 rounded-full blur-2xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide text-brandGold-light">
+                        <i data-lucide="award" class="w-4.5 h-4.5 text-brandGold"></i>
+                        Vinh dự đạt "Top 5 Thương Hiệu Hàng Đầu Châu Á 2024"
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]">
+                        Dinh Dưỡng Vàng <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandGold-light to-white">
+                            Mọi Giai Đoạn Phát Triển
+                        </span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-200 max-w-xl mx-auto lg:mx-0">
+                        Wintop là thương hiệu dinh dưỡng cao cấp thuộc ISOPHARMA, tự hào cung cấp các giải pháp chăm sóc sức khỏe toàn diện từ nguồn nguyên liệu sữa non nhập khẩu trực tiếp tại Mỹ. Đồng hành cùng gia đình Việt nâng tầm chất lượng sống.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#san-pham" class="w-full sm:w-auto text-center bg-gradient-to-r from-brandGold to-amber-500 text-brandBlue-dark px-8 py-4 rounded-xl font-bold hover:shadow-lg hover:shadow-brandGold/20 transform hover:-translate-y-0.5 transition-all text-base">
+                            Khám Phá Sản Phẩm
+                        </a>
+                        <a href="#tu-van" class="w-full sm:w-auto text-center bg-white/15 border border-white/30 text-white px-8 py-4 rounded-xl font-bold hover:bg-white/25 transition-all flex items-center justify-center gap-2">
+                            Nhận Sữa Trải Nghiệm <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust factors badges -->
+                    <div class="pt-8 border-t border-white/10 grid grid-cols-3 gap-4 text-center lg:text-left">
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-brandGold">100%</span>
+                            <span class="text-xs sm:text-sm text-slate-300">Sữa non nhập khẩu Mỹ</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-brandGold">Hàng triệu</span>
+                            <span class="text-xs sm:text-sm text-slate-300">Gia đình tin chọn</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-brandGold">ISO 22k00</span>
+                            <span class="text-xs sm:text-sm text-slate-300">Đạt chuẩn quản lý</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Section (Premium Mockups Showcase) -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-72 sm:w-80 lg:w-96 aspect-square bg-gradient-to-tr from-brandGold/40 to-brandTeal/30 rounded-full flex items-center justify-center shadow-inner animate-pulse duration-5000">
+                        <!-- Simulated Hero Product Showcase inside premium glass container -->
+                        <div class="absolute bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-2xl text-center w-5/6 transform hover:scale-105 transition-all">
+                            <span class="bg-brandGold text-brandBlue-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Hạ Sốt - Kháng Thể Vàng</span>
+                            <div class="my-6 flex justify-center">
+                                <span class="text-7xl">🍼</span>
+                            </div>
+                            <h3 class="text-xl font-bold">Wintop Sure Gold</h3>
+                            <p class="text-xs text-slate-300 mt-1">Dinh dưỡng công thức tối ưu bảo vệ tim mạch, hỗ trợ người lớn tuổi hồi phục sức khỏe nhanh chóng.</p>
+                            <div class="mt-4 flex items-center justify-center gap-1.5 text-brandGold">
+                                <i data-lucide="star" class="w-4 h-4 fill-brandGold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-brandGold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-brandGold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-brandGold"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-brandGold"></i>
+                                <span class="text-xs text-white ml-1 font-semibold">5.0 (4,8k đánh giá)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY BENEFITS SECTION -->
+    <section class="py-16 bg-white relative z-20 -mt-8 rounded-t-[2.5rem] shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-extrabold text-brandBlue uppercase tracking-widest bg-blue-50 px-3.5 py-1.5 rounded-full inline-block mb-3">Ưu thế vượt trội</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">Tại sao hàng triệu mẹ Việt chọn Sữa Wintop?</h2>
+                <p class="text-slate-500 mt-3">Sự phối hợp khoa học giữa dinh dưỡng thể chất và kiểm chứng chất lượng gắt gao trong từng hộp sữa bán ra.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Benefit 1 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-brandBlue/20 hover:bg-white hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 bg-blue-100 text-brandBlue rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Tăng cường Miễn dịch vượt trội</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Sở hữu thành phần <strong>HMO (Human Milk Oligosaccharide)</strong> kết hợp sữa non giàu kháng thể <strong>IgG nhập khẩu từ Mỹ</strong> bảo vệ tối đa hệ miễn dịch đường ruột của trẻ, ngăn cản virus gây hại.
+                    </p>
+                </div>
+                <!-- Benefit 2 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-brandBlue/20 hover:bg-white hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 bg-amber-100 text-brandGold-dark rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Bảo vệ Hệ tim mạch khỏe mạnh</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Nhóm chất béo không no chất lượng cao <strong>MUFA & PUFA</strong> giúp cải thiện chỉ số mỡ máu, bảo vệ hoạt động bền bỉ của tim mạch, tăng cường sức khỏe tuần hoàn cho người lớn tuổi.
+                    </p>
+                </div>
+                <!-- Benefit 3 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-brandBlue/20 hover:bg-white hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Hỗ trợ Tiêu hóa mượt mà</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Nhóm chất xơ hòa tan cao cấp <strong>FOS & Inulin</strong> kích thích tăng trưởng hệ lợi khuẩn, bảo vệ tối ưu hoạt động đường tiêu hóa, đẩy lùi hoàn toàn nỗi lo táo bón ở trẻ và người già.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE ADVISOR & PRODUCT SECTION -->
+    <section id="san-pham" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-extrabold text-brandBlue uppercase tracking-widest bg-blue-100/70 px-3.5 py-1.5 rounded-full inline-block mb-3">Bác sĩ tư vấn</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">Trợ Lý Dinh Dưỡng Wintop Thông Minh</h2>
+                <p class="text-slate-500 mt-3">Chọn đúng đối tượng và nhu cầu sức khỏe của gia đình bạn, Wintop sẽ gợi ý dòng sản phẩm phù hợp hoàn hảo nhất.</p>
+            </div>
+
+            <!-- Interactive Filters (UX/UI Masterpiece) -->
+            <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl border border-slate-100 max-w-6xl mx-auto mb-12">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brandBlue/10 flex items-center justify-center text-brandBlue">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-sm font-semibold text-slate-400 block">Bước 1: Chọn nhóm đối tượng</span>
+                            <span class="text-base font-bold text-slate-800">Cá nhân hóa theo nhu cầu sức khỏe</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Target Group Buttons -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full md:w-auto">
+                        <button onclick="filterProducts('be')" id="btn-be" class="active-filter bg-brandBlue text-white hover:bg-brandBlue font-bold px-4 py-2.5 rounded-xl transition-all shadow-md text-sm text-center">
+                            🍼 Trẻ em
+                        </button>
+                        <button onclick="filterProducts('lon')" id="btn-lon" class="bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold px-4 py-2.5 rounded-xl transition-all text-sm text-center">
+                            🧓 Người trưởng thành
+                        </button>
+                        <button onclick="filterProducts('suanuoc')" id="btn-suanuoc" class="bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold px-4 py-2.5 rounded-xl transition-all text-sm text-center">
+                            🥤 Sữa pha sẵn
+                        </button>
+                        <button onclick="filterProducts('all')" id="btn-all" class="bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold px-4 py-2.5 rounded-xl transition-all text-sm text-center">
+                            Xem tất cả
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Product Showcase Cards Grid -->
+                <div class="pt-8">
+                    <div id="product-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Dynamic Injection (Sẽ được quản lý bởi JavaScript bên dưới) -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nutrition Details Comparison Panel (UX/UI detail) -->
+            <div class="bg-brandBlue text-white p-8 sm:p-12 rounded-3xl shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8 max-w-6xl mx-auto">
+                <div class="space-y-4 max-w-xl">
+                    <span class="text-xs uppercase font-extrabold tracking-wider bg-white/10 px-3 py-1 rounded-full text-brandGold-light">Cảnh báo thông tin sản phẩm</span>
+                    <h3 class="text-2xl font-bold">Bạn mong muốn nhận trọn bộ công thức khoa học?</h3>
+                    <p class="text-slate-200 text-sm leading-relaxed">
+                        Wintop minh bạch hoàn toàn các kiểm định sinh học, dưỡng chất trung bình trong 100g bột và tỉ lệ tối ưu với thể trạng người Việt.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto shrink-0">
+                    <button onclick="openNutritionModal()" class="bg-white text-brandBlue-dark hover:bg-slate-100 font-bold px-6 py-3.5 rounded-xl transition-colors text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Xem bảng chỉ tiêu dinh dưỡng
+                    </button>
+                    <a href="#tu-van" class="bg-brandGold text-brandBlue-dark hover:bg-amber-500 font-bold px-6 py-3.5 rounded-xl transition-colors text-sm text-center">
+                        Nhận báo giá đại lý
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NUTRITION DETAILS COMPARISON MODAL -->
+    <div id="nutrition-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[85vh] overflow-y-auto border border-slate-100 transform scale-95 transition-transform duration-300">
+            <div class="p-6 border-b border-slate-100 sticky top-0 bg-white z-10 flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">Thông Số Chỉ Tiêu Dinh Dưỡng Wintop</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Giá trị trung bình công bố chính xác trên từng bao bì sản phẩm.</p>
+                </div>
+                <button onclick="closeNutritionModal()" class="p-2 hover:bg-slate-100 rounded-full text-slate-400 hover:text-slate-600 transition-all">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div class="p-6">
+                <!-- Tabs for Products inside Modal -->
+                <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-100 pb-4">
+                    <button onclick="switchModalTab('sure-gold')" id="tab-sure-gold" class="modal-tab-active bg-brandBlue text-white text-xs font-bold px-3 py-2 rounded-lg">Wintop Sure Gold</button>
+                    <button onclick="switchModalTab('canxi')" id="tab-canxi" class="bg-slate-100 text-slate-600 text-xs font-semibold px-3 py-2 rounded-lg">Wintop Canxi Nano</button>
+                    <button onclick="switchModalTab('gain')" id="tab-gain" class="bg-slate-100 text-slate-600 text-xs font-semibold px-3 py-2 rounded-lg">Wintop Gain Pro</button>
+                    <button onclick="switchModalTab('mama')" id="tab-mama" class="bg-slate-100 text-slate-600 text-xs font-semibold px-3 py-2 rounded-lg">Wintop Mama</button>
+                </div>
+
+                <!-- Table Content -->
+                <div class="overflow-x-auto rounded-xl border border-slate-100">
+                    <table class="min-w-full divide-y divide-slate-100 text-sm">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left font-bold text-slate-700">Chỉ tiêu đặc trưng</th>
+                                <th class="px-4 py-3 text-center font-bold text-slate-700">Giá trị (trên 100g bột)</th>
+                                <th class="px-4 py-3 text-center font-bold text-slate-700">Đơn vị</th>
+                            </tr>
+                        </thead>
+                        <tbody id="nutrition-table-body" class="divide-y divide-slate-100">
+                            <!-- Dynamic Content according to selected tab -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- User Guide Footer -->
+                <div class="mt-6 bg-brandGold/10 border border-brandGold/20 p-4 rounded-xl text-xs text-amber-950 flex items-start gap-2.5">
+                    <i data-lucide="info" class="w-5 h-5 text-brandGold-dark shrink-0"></i>
+                    <div>
+                        <strong class="block mb-1">Hướng dẫn pha sữa chuẩn khuyến nghị y khoa:</strong>
+                        Pha 4 - 5 muỗng gạt sữa ngang với khoảng 170 - 190ml nước ấm (nhiệt độ 50ºC). Khuấy đều và sử dụng hết trong vòng 1 giờ để đảm bảo giá trị hoạt chất vẹn nguyên.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTION & TRUST FACTOR (ISOPHARMA & AIWADO & NUTRIBIZ) -->
+    <section id="ve-chung-toi" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Text Content -->
+                <div class="space-y-6">
+                    <span class="text-xs font-extrabold text-brandBlue uppercase tracking-widest bg-blue-50 px-3.5 py-1.5 rounded-full inline-block">Nền tảng uy tín</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl leading-tight">Quy trình sản xuất song song tại các Nhà máy đạt chuẩn Y khoa quốc tế</h2>
+                    
+                    <p class="text-slate-600 leading-relaxed">
+                        Mỗi lô hàng Wintop trao tới tay gia đình Việt đều là kết quả của sự đầu tư nghiên cứu thể trạng sinh học Việt bài bản. Chúng tôi xây dựng chiến lược hợp tác sản xuất rộng lớn để tối ưu công nghệ của từng dây chuyền:
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-md transition-shadow">
+                            <span class="text-3xl shrink-0">🏢</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-base">Nhà máy Nutribiz (Dòng sữa pha sẵn)</h4>
+                                <p class="text-xs text-slate-500 mt-1">Đơn vị dẫn đầu về dây chuyền tiệt trùng khép kín UHT đạt chuẩn ISO 9001:2015 và ISO 22000:2018 trong quản lý và an toàn thực phẩm.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-md transition-shadow">
+                            <span class="text-3xl shrink-0">🏭</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-base">Nhà máy Aiwado / Nutriking (Dòng sữa bột lon)</h4>
+                                <p class="text-xs text-slate-500 mt-1">Hệ thống phòng sạch vô trùng đạt chứng nhận thực hành sản xuất tốt GMP. Cam kết nguồn sữa non nhập khẩu cao cấp giữ nguyên giá trị dinh dưỡng cao nhất.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex items-center gap-6 text-slate-500 text-sm">
+                        <span class="inline-flex items-center gap-2 font-semibold text-brandBlue">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i> Đúng hồ sơ công bố
+                        </span>
+                        <span class="inline-flex items-center gap-2 font-semibold text-brandBlue">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i> Kiểm định độc lập nghiêm ngặt
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Visual Showcase: Factory Map & Trust Certificate -->
+                <div class="relative bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-inner flex flex-col justify-center items-center">
+                    <div class="absolute -top-6 -left-6 bg-brandGold text-brandBlue-dark font-extrabold text-sm px-4 py-2 rounded-xl shadow-lg border border-white">
+                        Hành trình nhân đạo & Phát triển
+                    </div>
+
+                    <div class="w-full text-center space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+                            <span class="text-4xl">❤️</span>
+                            <h4 class="font-bold text-slate-900 text-base mt-3">Lan tỏa yêu thương vì cộng đồng Việt</h4>
+                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                                Wintop không ngừng trao gửi yêu thương thông qua việc chăm sóc sức khỏe cho các bệnh nhi tại <strong>Bệnh viện Quân y 108</strong>, <strong>Bệnh viện Nhi Trung ương</strong>, hỗ trợ đồng bào bão lũ tại Lào Cai, Tuyên Quang và các viện bảo trợ xã hội.
+                            </p>
+                        </div>
+
+                        <!-- Real-time Certificate Slider mock -->
+                        <div class="bg-gradient-to-r from-brandBlue to-brandBlue-dark text-white p-6 rounded-2xl shadow-lg flex items-center justify-between text-left">
+                            <div class="space-y-1">
+                                <span class="text-xs text-brandGold-light font-bold block">CHỨNG NHẬN CAO QUÝ</span>
+                                <span class="text-sm font-extrabold block">Asia Top Brand Awards 2024</span>
+                                <span class="text-[11px] text-slate-200 block">Top 5 Thương Hiệu Hàng Đầu Châu Á trao tặng tại Diễn Đàn Kinh Tế Quốc Tế.</span>
+                            </div>
+                            <span class="text-5xl">🏆</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ANIME WINTOP HUB (INTERACTIVE VIDEO STREAMER) -->
+    <section id="hoat-hinh" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-extrabold text-brandGold uppercase tracking-widest bg-brandGold/15 px-3.5 py-1.5 rounded-full inline-block mb-3">Vũ trụ hoạt hình hấp dẫn</span>
+                <h2 class="text-3xl font-extrabold sm:text-4xl">Biệt Đội Siêu Anh Hùng Wintop</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">Nơi các bé học hỏi những kỹ năng an toàn cuộc sống, nguyên lý mưa và giải trí đầy bổ ích cùng các chiến binh Wintop.</p>
+            </div>
+
+            <!-- Video Player Interactive Showcase -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl max-w-5xl mx-auto grid lg:grid-cols-12">
+                <!-- Main Screen -->
+                <div class="lg:col-span-8 bg-black p-4 relative aspect-video flex items-center justify-center">
+                    <div id="movie-screen" class="text-center space-y-4">
+                        <span class="text-6xl animate-bounce inline-block">🦁</span>
+                        <h4 id="screen-title" class="text-xl font-extrabold">Đội Trưởng Sư Tử Leo - Tập 1</h4>
+                        <p id="screen-desc" class="text-xs text-slate-400 max-w-md mx-auto">Trận chiến đầu tiên của Leo chống lại bóng tối của Kẻ Hủy Diệt để bảo vệ nguồn Dinh Dưỡng Vàng cho thế giới muông thú.</p>
+                        <button onclick="playSimulation()" class="bg-brandGold text-brandBlue-dark hover:bg-amber-500 font-bold px-6 py-2.5 rounded-full text-xs flex items-center justify-center gap-2 mx-auto transition-transform active:scale-95">
+                            <i data-lucide="play" class="w-4 h-4 fill-brandBlue-dark"></i> BẮT ĐẦU XEM PHIM
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Episodes List Playlist -->
+                <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-slate-700 bg-slate-900/60 p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-slate-400 tracking-wider block mb-4 uppercase">Chọn danh sách tập</span>
+                        <div class="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                            
+                            <button onclick="changeEpisode('leo1', '🦁 Đội Trưởng Sư Tử Leo - Tập 1', 'Trận chiến đầu tiên của Leo chống lại bóng tối của Kẻ Hủy Diệt để bảo vệ nguồn Dinh Dưỡng Vàng.')" class="playlist-btn w-full text-left p-3 rounded-xl bg-brandBlue/30 border border-brandBlue/50 transition-all flex items-center gap-3">
+                                <span class="bg-brandGold text-brandBlue-dark text-[10px] font-bold px-1.5 py-0.5 rounded">Tập 1</span>
+                                <span class="text-xs font-semibold block truncate">Leo - Đội Trưởng Sư Tử</span>
+                            </button>
+
+                            <button onclick="changeEpisode('leo2', '🐯 Đội Trưởng Sư Tử Leo - Tập 2', 'Nguồn sức mạnh dồi dào từ Sữa Wintop Sure giúp Leo thức tỉnh tối đa khả năng thần tốc bảo vệ cư dân.')" class="playlist-btn w-full text-left p-3 rounded-xl hover:bg-slate-800 transition-all flex items-center gap-3 border border-transparent">
+                                <span class="bg-slate-700 text-slate-300 text-[10px] font-bold px-1.5 py-0.5 rounded">Tập 2</span>
+                                <span class="text-xs font-semibold block truncate">Hồi Kết Bóng Tối</span>
+                            </button>
+
+                            <button onclick="changeEpisode('tho', '🐰 Nữ Thần Thỏ Ngọc - Tập Cuối', 'Khi Gương Công Lý lung lay, Thỏ Ngọc dựa vào nguồn dinh dưỡng vượt trội để khôi phục lại công bằng thế giới.')" class="playlist-btn w-full text-left p-3 rounded-xl hover:bg-slate-800 transition-all flex items-center gap-3 border border-transparent">
+                                <span class="bg-slate-700 text-slate-300 text-[10px] font-bold px-1.5 py-0.5 rounded">Tập 3</span>
+                                <span class="text-xs font-semibold block truncate">Nữ Thần Thỏ Ngọc</span>
+                            </button>
+
+                            <button onclick="changeEpisode('mua', '🌧️ Vũ Điệu Của Những Giọt Nước', 'Giải mã hiện tượng khoa học cực kỳ kỳ thú về nguyên lý của mưa và mây cùng Hải Ly Vương.')" class="playlist-btn w-full text-left p-3 rounded-xl hover:bg-slate-800 transition-all flex items-center gap-3 border border-transparent">
+                                <span class="bg-slate-700 text-slate-300 text-[10px] font-bold px-1.5 py-0.5 rounded">Kỹ năng</span>
+                                <span class="text-xs font-semibold block truncate">Vũ Điệu Của Nước (Mưa)</span>
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800 mt-4 text-center">
+                        <span class="text-[10px] text-slate-500 block">Được bảo trợ nội dung giáo dục bởi Isopharma</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIGH-CONVERSION GAMIFICATION SECTION: LUCKY WHEEL -->
+    <section class="py-20 bg-gradient-to-br from-brandBlue via-brandBlue-dark to-slate-900 text-white overflow-hidden relative">
+        <!-- Absolute decorative stars -->
+        <div class="absolute -top-10 -right-10 text-9xl text-brandGold/10">⭐</div>
+        <div class="absolute -bottom-10 -left-10 text-9xl text-brandGold/10">⭐</div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left text introducing the campaign "Mua sữa ngay - Nhận quà liền tay" -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <span class="text-xs font-extrabold text-brandGold uppercase tracking-widest bg-brandGold/20 px-3.5 py-1.5 rounded-full inline-block">Cơ hội có 1-0-2</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">Chương Trình Tri Ân <br> "Mua Sữa Ngay - Nhận Quà Liền Tay"</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Mua bất kỳ sản phẩm Wintop nào tại các đại lý, bạn sẽ nhận được một mã quay thưởng đặc biệt. Hãy thử vận may ngay tại vòng quay mô phỏng trực tuyến của chúng tôi để săn trọn những quà tặng thực tế cực kỳ giá trị:
+                    </p>
+
+                    <!-- Real winners carousel mock -->
+                    <div class="bg-white/5 border border-white/10 p-4 rounded-2xl text-left space-y-3">
+                        <span class="text-xs font-bold text-brandGold tracking-wider uppercase block">Danh sách vàng mẹ trúng giải thật:</span>
+                        <div class="divide-y divide-white/5 space-y-2 text-xs">
+                            <div class="flex items-center justify-between pt-2">
+                                <span class="text-slate-200">Mẹ bỉm <strong>La Thị Mỹ Linh</strong></span>
+                                <span class="text-brandGold font-bold">Quạt điều hòa Kangaroo 🏆</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <span class="text-slate-200">Khách hàng <strong>Nguyễn Văn By</strong></span>
+                                <span class="text-brandGold font-bold">Xe máy điện Vinfast Evo Lite 🏍️</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <span class="text-slate-200">Chị <strong>Ksor H'Lach</strong></span>
+                                <span class="text-brandGold font-bold">Xe đạp điện Yadea iFun 🚲</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interaction Area: The Virtual Spin Wheel (UX Masterpiece) -->
+                <div class="lg:col-span-6 flex flex-col items-center">
+                    <div class="relative w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-slate-800 border-8 border-brandGold flex items-center justify-center shadow-2xl relative overflow-hidden">
+                        
+                        <!-- Center Spindle -->
+                        <div class="absolute z-20 w-16 h-16 bg-gradient-to-tr from-brandGold to-yellow-300 rounded-full border-4 border-white flex items-center justify-center shadow-lg text-brandBlue-dark font-black text-xs cursor-pointer active:scale-95 transform transition-transform" onclick="spinWheel()">
+                            QUAY
+                        </div>
+
+                        <!-- Wheel Graphic Layers (Pre-divided slices of gifts) -->
+                        <div id="lucky-wheel" class="absolute inset-0 w-full h-full rounded-full flex items-center justify-center transform transition-transform duration-5000">
+                            <!-- Visual slices -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-brandBlue to-blue-500 opacity-90"></div>
+                            <div class="absolute inset-0 rotate-[60deg] bg-gradient-to-br from-slate-800 to-slate-900 opacity-50 border-r border-brandGold/40"></div>
+                            <div class="absolute inset-0 rotate-[120deg] bg-gradient-to-br from-brandBlue to-indigo-600 opacity-60 border-r border-brandGold/40"></div>
+                            <div class="absolute inset-0 rotate-[180deg] bg-gradient-to-br from-slate-800 to-slate-900 opacity-50 border-r border-brandGold/40"></div>
+                            <div class="absolute inset-0 rotate-[240deg] bg-gradient-to-br from-brandBlue to-cyan-600 opacity-60 border-r border-brandGold/40"></div>
+                            <div class="absolute inset-0 rotate-[300deg] bg-gradient-to-br from-slate-800 to-slate-900 opacity-50 border-r border-brandGold/40"></div>
+
+                            <!-- Gift names aligned radially -->
+                            <div class="absolute text-[10px] font-bold text-white uppercase tracking-wider transform -translate-y-24 rotate-0">Xe Điện Vinfast</div>
+                            <div class="absolute text-[10px] font-bold text-white uppercase tracking-wider transform translate-x-20 -translate-y-12 rotate-[60deg]">Sữa Thử Miễn Phí</div>
+                            <div class="absolute text-[10px] font-bold text-white uppercase tracking-wider transform translate-x-20 translate-y-12 rotate-[120deg]">Voucher 200K</div>
+                            <div class="absolute text-[10px] font-bold text-white uppercase tracking-wider transform -translate-y-24 rotate-[180deg] translate-y-24">Quạt Kangaroo</div>
+                            <div class="absolute text-[10px] font-bold text-white uppercase tracking-wider transform -translate-x-20 translate-y-12 rotate-[240deg]">Bộ Sách Ăn Dặm</div>
+                            <div class="absolute text-[10px] font-bold text-white uppercase tracking-wider transform -translate-x-20 -translate-y-12 rotate-[300deg]">Chúc Bạn May Mắn</div>
+                        </div>
+
+                        <!-- Indicator Arrow -->
+                        <div class="absolute top-0 z-30 transform -translate-y-2 text-brandGold text-3xl">▼</div>
+                    </div>
+
+                    <!-- Custom notification center (UX rule: no browser alert) -->
+                    <div id="wheel-status-box" class="mt-6 w-full max-w-sm bg-white/10 border border-white/20 p-4 rounded-2xl text-center hidden">
+                        <span class="text-sm font-semibold text-brandGold block mb-1">🎁 Kết quả vòng quay của bạn:</span>
+                        <p id="wheel-result-text" class="text-sm text-slate-100 font-bold">Chân thành cảm ơn các mẹ đã tin dùng!</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL-TIME NEWS & CSR INITIATIVE SECTION -->
+    <section id="tin-tuc" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-extrabold text-brandBlue uppercase tracking-widest bg-blue-100/70 px-3.5 py-1.5 rounded-full inline-block mb-3">Góc tin tức</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">Lan Tỏa Tri Thức & Yêu Thương</h2>
+                <p class="text-slate-500 mt-3">Đồng hành cùng cha mẹ tích lũy kinh nghiệm chăm bé thông thái và cập nhật các hoạt động xã hội ý nghĩa.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- News Card 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+                    <div class="p-6 space-y-4">
+                        <span class="bg-brandBlue/10 text-brandBlue text-xs font-bold px-3 py-1 rounded-full uppercase">Từ thiện xã hội</span>
+                        <h4 class="text-lg font-bold text-slate-900 leading-snug">Thiện Nguyện 1/6: Wintop Lan Tỏa Yêu Thương Trên HTV9</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Wintop đồng hành trao quà cho hàng trăm gia đình có hoàn cảnh khó khăn tại vùng sâu, chung sức bảo vệ tương lai trẻ thơ.</p>
+                    </div>
+                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                        <span>Ngày 22/06/2026</span>
+                        <span class="font-semibold text-brandBlue hover:underline cursor-pointer">Xem chi tiết</span>
+                    </div>
+                </div>
+
+                <!-- News Card 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+                    <div class="p-6 space-y-4">
+                        <span class="bg-amber-100 text-brandGold-dark text-xs font-bold px-3 py-1 rounded-full uppercase">Kinh nghiệm bỉm sữa</span>
+                        <h4 class="text-lg font-bold text-slate-900 leading-snug">Sữa bột pha sẵn Wintop Colostrum Gain có tốt cho trẻ dưới 2 tuổi không?</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Hướng dẫn chi tiết từ cố vấn dinh dưỡng y khoa về liều lượng tối ưu giúp tăng cường hệ miễn dịch cho trẻ từ 1 tuổi trở lên.</p>
+                    </div>
+                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                        <span>Ngày 11/06/2026</span>
+                        <span class="font-semibold text-brandBlue hover:underline cursor-pointer">Xem chi tiết</span>
+                    </div>
+                </div>
+
+                <!-- News Card 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+                    <div class="p-6 space-y-4">
+                        <span class="bg-teal-100 text-teal-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Góc đại lý</span>
+                        <h4 class="text-lg font-bold text-slate-900 leading-snug">Chính Sách Hợp Tác Phân Phối Thương Hiệu Wintop Toàn Quốc</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Mở rộng cơ hội kinh doanh bền vững cho các đối tác cửa hàng mẹ & bé với chiết khấu vô cùng cạnh tranh và hỗ trợ truyền thông chuyên sâu.</p>
+                    </div>
+                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                        <span>Ngày 02/06/2026</span>
+                        <span class="font-semibold text-brandBlue hover:underline cursor-pointer">Xem chi tiết</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEAD CAPTURE SECTION (TƯ VẤN & NHẬN QUÀ) -->
+    <section id="tu-van" class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-tr from-brandBlue-dark to-brandBlue text-white rounded-[2.5rem] shadow-2xl overflow-hidden grid lg:grid-cols-12">
+                
+                <!-- Left Form Side -->
+                <div class="lg:col-span-7 p-8 sm:p-12 lg:p-16 space-y-8">
+                    <div>
+                        <span class="text-xs font-extrabold text-brandGold uppercase tracking-widest block mb-2">Đăng ký trải nghiệm</span>
+                        <h3 class="text-3xl font-extrabold">Đăng Ký Để Nhận Ngay Ưu Đãi Hoặc Tư Vấn Chuyên Sâu</h3>
+                        <p class="text-slate-200 text-xs sm:text-sm mt-2">Đội ngũ y dược sĩ của ISOPHARMA luôn sẵn sàng hỗ trợ thiết lập chế độ dinh dưỡng tối ưu nhất cho người thân yêu của bạn.</p>
+                    </div>
+
+                    <!-- Client message feedback system (No browser alerts) -->
+                    <div id="contact-success-box" class="hidden bg-emerald-500/15 border border-emerald-500/30 p-4 rounded-xl text-xs text-emerald-200 items-start gap-2.5">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                        <div>
+                            <strong>Đăng ký thành công!</strong> Cố vấn dinh dưỡng Wintop sẽ liên hệ với bạn trong vòng 24h làm việc. Xin chân thành cảm ơn sự tin tưởng của bạn!
+                        </div>
+                    </div>
+
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Họ và tên của mẹ / người chăm sóc *</label>
+                                <input type="text" required class="w-full bg-white/10 border border-white/20 focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-all" placeholder="Ví dụ: Nguyễn Thị Hoa">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Số điện thoại liên hệ *</label>
+                                <input type="tel" required class="w-full bg-white/10 border border-white/20 focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-all" placeholder="Ví dụ: 0369 xxx xxx">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Sản phẩm Wintop bạn đang quan tâm nhất?</label>
+                            <select class="w-full bg-brandBlue-dark/50 border border-white/20 focus:border-brandGold rounded-xl px-4 py-3 text-sm text-white outline-none">
+                                <option class="text-slate-800" value="Sure Gold">Wintop Sure Gold (Dinh dưỡng phục hồi sức khỏe người già)</option>
+                                <option class="text-slate-800" value="Baby">Wintop Baby (Sữa bột dinh dưỡng toàn diện cho bé)</option>
+                                <option class="text-slate-800" value="Canxi Nano">Wintop Canxi Nano (Bổ sung Canxi & Khớp khỏe mạnh)</option>
+                                <option class="text-slate-800" value="Colostrum Gain">Wintop Colostrum Gain (Sữa nước pha sẵn tiện lợi)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Ghi chú yêu cầu của gia đình (độ tuổi bé, tình trạng cân nặng...)</label>
+                            <textarea rows="3" class="w-full bg-white/10 border border-white/20 focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-all" placeholder="Nhập tình trạng sức khỏe cần được tư vấn chi tiết..."></textarea>
+                        </div>
+
+                        <div class="flex items-center gap-2 text-xs text-slate-300">
+                            <input type="checkbox" required class="rounded border-white/20 text-brandGold focus:ring-brandGold bg-white/10" id="agree-terms">
+                            <label for="agree-terms" class="cursor-pointer">Tôi cam kết thông tin cung cấp chính xác để nhận mẫu sữa thử chuẩn y khoa.</label>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brandGold text-brandBlue-dark hover:bg-amber-500 font-extrabold py-4 rounded-xl text-base shadow-lg hover:shadow-brandGold/20 active:scale-95 transition-all">
+                            XÁC NHẬN ĐĂNG KÝ TƯ VẤN NGAY
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Brand Value Side -->
+                <div class="lg:col-span-5 bg-brandBlue-dark/50 border-t lg:border-t-0 lg:border-l border-white/10 p-8 sm:p-12 flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <h4 class="font-bold text-lg text-brandGold-light">Sứ Mệnh Dinh Dưỡng Cao Cấp</h4>
+                        <div class="space-y-4">
+                            <div class="flex gap-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-brandGold shrink-0"></i>
+                                <span class="text-xs text-slate-200">Cam kết 100% nguồn sữa tươi & sữa non hảo hạng nhập khẩu Mỹ.</span>
+                            </div>
+                            <div class="flex gap-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-brandGold shrink-0"></i>
+                                <span class="text-xs text-slate-200">Được sản xuất trực tiếp tại các nhà máy đạt tiêu chuẩn khắt khe nhất trong ngành y dược.</span>
+                            </div>
+                            <div class="flex gap-3">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-brandGold shrink-0"></i>
+                                <span class="text-xs text-slate-200">Tối ưu chi phí tuyệt đối - mang lại giá cả vô cùng phù hợp túi tiền của người dân Việt.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-8 border-t border-white/10 space-y-3">
+                        <span class="text-xs text-slate-400 block uppercase">Địa chỉ hỗ trợ toàn quốc:</span>
+                        <div class="text-xs text-slate-200 space-y-1">
+                            <p class="font-semibold text-brandGold-light">Trụ sở chính ISOPHARMA:</p>
+                            <p>60 Kim Ngưu, Quận Hai Bà Trưng, Hà Nội</p>
+                            <p>Hotline hỗ trợ: 1900 6093</p>
+                            <p>Email: marketing@isopharma.vn</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-white pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            
+            <!-- Brand Column -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="h-10 w-10 bg-brandBlue rounded-full flex items-center justify-center border-2 border-brandGold">
+                        <span class="text-white font-extrabold text-sm">WT</span>
+                    </div>
+                    <span class="text-xl font-black text-brandGold-light">WINTOP</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Wintop tự hào mang lại nguồn "Dinh dưỡng vàng cho mọi giai đoạn phát triển" của gia đình Việt, luôn được giám sát và kiểm định chất lượng chặt chẽ trước khi xuất xưởng.
+                </p>
+                <!-- Social media icons -->
+                <div class="flex gap-4 pt-2">
+                    <a href="#" class="p-2 bg-slate-800 rounded-lg hover:bg-brandBlue hover:text-white transition-all text-slate-400"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="#" class="p-2 bg-slate-800 rounded-lg hover:bg-brandBlue hover:text-white transition-all text-slate-400"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                    <a href="#" class="p-2 bg-slate-800 rounded-lg hover:bg-brandBlue hover:text-white transition-all text-slate-400"><i data-lucide="phone" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+
+            <!-- Links: Customer care -->
+            <div class="space-y-4">
+                <h5 class="text-sm font-bold text-slate-300 uppercase tracking-wider">Hỗ trợ khách hàng</h5>
+                <ul class="space-y-2.5 text-xs text-slate-400">
+                    <li><a href="#" class="hover:text-brandGold transition-all">Tìm kiếm điểm bán gần nhất</a></li>
+                    <li><a href="#" class="hover:text-brandGold transition-all">Giới thiệu về tập đoàn</a></li>
+                    <li><a href="#" class="hover:text-brandGold transition-all">Chính sách đổi trả sản phẩm</a></li>
+                    <li><a href="#" class="hover:text-brandGold transition-all">Chính sách bảo mật dữ liệu</a></li>
+                    <li><a href="#" class="hover:text-brandGold transition-all">Điều khoản chất lượng dịch vụ</a></li>
+                </ul>
+            </div>
+
+            <!-- Links: Products catalog shortcut -->
+            <div class="space-y-4">
+                <h5 class="text-sm font-bold text-slate-300 uppercase tracking-wider">Sản phẩm nổi bật</h5>
+                <ul class="space-y-2.5 text-xs text-slate-400">
+                    <li><a href="#san-pham" class="hover:text-brandGold transition-all">Wintop Sure Gold (Người cao tuổi)</a></li>
+                    <li><a href="#san-pham" class="hover:text-brandGold transition-all">Wintop Canxi Nano (Cơ xương khớp)</a></li>
+                    <li><a href="#san-pham" class="hover:text-brandGold transition-all">Wintop Baby (Dành cho trẻ sơ sinh)</a></li>
+                    <li><a href="#san-pham" class="hover:text-brandGold transition-all">Sữa pha sẵn Wintop Colostrum Gain</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter registration -->
+            <div class="space-y-4">
+                <h5 class="text-sm font-bold text-slate-300 uppercase tracking-wider">Đăng ký nhận ưu đãi</h5>
+                <p class="text-xs text-slate-400 leading-relaxed">Để lại email để nhận thông báo sớm nhất về chương trình khuyến mãi tháng 6.2026 từ Wintop các mẹ nhé!</p>
+                <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="space-y-2">
+                    <input type="email" required placeholder="Nhập Email của mẹ..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brandGold placeholder-slate-500">
+                    <button type="submit" class="w-full bg-brandBlue hover:bg-brandBlue-light text-white text-xs font-bold py-2 rounded-lg transition-all">ĐĂNG KÝ NGAY</button>
+                </form>
+                <p id="newsletter-success-msg" class="text-xs text-emerald-400 hidden">Đăng ký Email nhận ưu đãi thành công!</p>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+            <p>© Bản quyền thuộc về EGANY | Cung cấp bởi Haravan | Đại diện chịu trách nhiệm phân phối: ISOPHARMA Việt Nam.</p>
+        </div>
+    </footer>
+
+
+    <!-- STICKY FLOATING CONTACT BUTTONS (UX Best Practice) -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+        <!-- Zalo Chat -->
+        <a href="https://zalo.me/0369031899" target="_blank" class="w-12 h-12 bg-blue-500 hover:bg-blue-600 text-white rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95" title="Chat Zalo ngay">
+            <span class="text-xs font-black">ZALO</span>
+        </a>
+        <!-- Facebook Page -->
+        <a href="#" class="w-12 h-12 bg-blue-800 hover:bg-blue-900 text-white rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95" title="Liên hệ Facebook">
+            <i data-lucide="facebook" class="w-5 h-5 fill-white"></i>
+        </a>
+        <!-- Hotline Call -->
+        <a href="tel:19006093" class="w-12 h-12 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95" title="Gọi hotline">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+        </a>
+    </div>
+
+
+    <!-- CLIENT SIDE INTERACTIVE JAVASCRIPT -->
+    <script>
+        // Khởi tạo Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu toggling
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // ----------------- DỮ LIỆU SẢN PHẨM REALISTIC -----------------
+        const productsData = [
+            {
+                id: 'sure-gold',
+                name: 'Wintop Sure Gold',
+                category: 'lon',
+                desc: 'Phục hồi thể trạng, tăng cường trí não cho người cao tuổi, người vừa ốm dậy.',
+                tags: ['Sữa non nhập khẩu Mỹ', 'Hạt óc chó', 'Omega 3-6-9', 'FOS/Inulin'],
+                age: 'Người lớn tuổi',
+                specs: 'Lon 900g / 400g',
+                stars: 5,
+                features: 'Giảm mệt mỏi, tốt cho tim mạch, hỗ trợ tuần hoàn não.'
+            },
+            {
+                id: 'canxi-nano',
+                name: 'Wintop Canxi Nano',
+                category: 'lon',
+                desc: 'Cung cấp Canxi hạt Nano, Photpho và Vitamin D3 giúp xương, răng chắc khỏe bền vững.',
+                tags: ['Canxi Nano', 'Vitamin D3', 'Lysine', 'Glucosamine'],
+                age: 'Người cần bảo vệ xương khớp',
+                specs: 'Lon 900g',
+                stars: 5,
+                features: 'Phòng ngừa loãng xương, kiến tạo sụn khớp trơn tru.'
+            },
+            {
+                id: 'baby',
+                name: 'Wintop Baby',
+                category: 'be',
+                desc: 'Dinh dưỡng toàn diện nâng đỡ hệ miễn dịch đầu đời cho trẻ nhỏ từ sơ sinh.',
+                tags: ['2\'-FL HMO', 'Lactoferrin', 'DHA', 'ARA'],
+                age: 'Trẻ sơ sinh từ 0 - 12 tháng',
+                specs: 'Lon 400g / 900g',
+                stars: 5,
+                features: 'Ngăn ngừa táo bón, kích thích phát triển não bộ.'
+            },
+            {
+                id: 'colostrum-gain-110',
+                name: 'Wintop Colostrum Gain 110ml',
+                category: 'suanuoc',
+                desc: 'Sữa nước pha sẵn vô cùng tiện lợi, lưu giữ trọn vẹn giá trị dinh dưỡng cao.',
+                tags: ['Sữa non Mỹ', 'HMO cao cấp', 'FOS/Inulin', 'Lắc đều trước khi dùng'],
+                age: 'Trẻ em từ 1 tuổi trở lên',
+                specs: 'Hộp giấy 110ml / Thùng 48 hộp',
+                stars: 4.8,
+                features: 'Hấp thu cực nhanh, đề kháng tối đa.'
+            },
+            {
+                id: 'colostrum-gain-180',
+                name: 'Wintop Colostrum Gain 180ml',
+                category: 'suanuoc',
+                desc: 'Dung tích vượt trội tăng năng lượng dồi dào cho các hoạt động vui chơi cả ngày của bé.',
+                tags: ['Độc quyền Nutribiz', 'Vitamin nhóm B', 'Choline', 'Lysine'],
+                age: 'Trẻ em từ 3 tuổi trở lên',
+                specs: 'Hộp giấy 180ml / Thùng 48 hộp',
+                stars: 5,
+                features: 'Kích thích ăn ngon miệng, phục hồi thể lực sau ốm dậy.'
+            },
+            {
+                id: 'diabet',
+                name: 'Wintop Diabet',
+                category: 'lon',
+                desc: 'Dinh dưỡng chuyên biệt kiểm soát đường huyết dành cho người bị tiểu đường.',
+                tags: ['Đường Isomalt', 'Beta Glucan', 'Chất xơ', 'Vitamin B1-B2-B6'],
+                age: 'Người tiểu đường, tiền tiểu đường',
+                specs: 'Lon 900g',
+                stars: 4.9,
+                features: 'Chỉ số GI thấp, tăng đề kháng, bảo vệ thành mạch.'
+            },
+            {
+                id: 'kao-iq',
+                name: 'Wintop Kao IQ',
+                category: 'be',
+                desc: 'Hỗ trợ bứt phá chiều cao lý tưởng và hoàn thiện tế bào xám não bộ của trẻ.',
+                tags: ['Menaquinone-7 (K2)', 'Glucosamine', 'Biotin', 'Axit Folic'],
+                age: 'Trẻ từ 1 - 15 tuổi',
+                specs: 'Lon 900g',
+                stars: 5,
+                features: 'Hỗ trợ tăng chiều cao, sáng mắt, thông minh nhanh nhẹn.'
+            },
+            {
+                id: 'mama',
+                name: 'Wintop Mama',
+                category: 'lon',
+                desc: 'Sữa dinh dưỡng lý tưởng cho mẹ bầu và mẹ đang nuôi con bằng sữa mẹ.',
+                tags: ['DHA dồi dào', 'Sắt & Kẽm', 'Axit Folic', 'Choline'],
+                age: 'Mẹ bầu & mẹ sau sinh',
+                specs: 'Lon 900g',
+                stars: 5,
+                features: 'Hạn chế dị tật thai nhi, giảm nghén, sữa mẹ thơm mát.'
+            }
+        ];
+
+        // ----------------- RENDERING PRODUCTS -----------------
+        function filterProducts(cat) {
+            // Cập nhật class active cho buttons
+            const btns = ['btn-be', 'btn-lon', 'btn-suanuoc', 'btn-all'];
+            btns.forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.classList.remove('active-filter', 'bg-brandBlue', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                }
+            });
+
+            const currentBtn = document.getElementById(`btn-${cat}`);
+            if (currentBtn) {
+                currentBtn.classList.remove('bg-slate-100', 'text-slate-700');
+                currentBtn.classList.add('active-filter', 'bg-brandBlue', 'text-white', 'shadow-md');
+            }
+
+            const container = document.getElementById('product-container');
+            container.innerHTML = '';
+
+            const filtered = cat === 'all' ? productsData : productsData.filter(p => p.category === cat);
+
+            filtered.forEach(p => {
+                const starsMarkup = Array.from({length: 5}, (_, i) => {
+                    const fillClass = i < Math.floor(p.stars) ? 'fill-brandGold text-brandGold' : 'text-slate-200';
+                    return `<i data-lucide="star" class="w-4 h-4 ${fillClass}"></i>`;
+                }).join('');
+
+                const tagsMarkup = p.tags.map(t => `<span class="bg-slate-100 text-slate-600 text-[10px] font-semibold px-2 py-0.5 rounded-md">${t}</span>`).join('');
+
+                const cardHtml = `
+                    <div class="bg-white rounded-3xl border border-slate-100 hover:border-brandBlue/10 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all overflow-hidden flex flex-col justify-between">
+                        <div class="p-6 space-y-4">
+                            <!-- Badge & specs -->
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span class="bg-brandBlue/10 text-brandBlue font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider text-[9px]">${p.age}</span>
+                                <span>${p.specs}</span>
+                            </div>
+                            
+                            <!-- Virtual Product Icon -->
+                            <div class="h-44 bg-gradient-to-tr from-brandBlue/5 to-slate-50 rounded-2xl flex items-center justify-center relative">
+                                <span class="text-7xl">🍼</span>
+                                <span class="absolute bottom-3 right-3 bg-white text-brandBlue-dark font-black text-xs px-2.5 py-1 rounded-lg shadow-sm border border-slate-100">Wintop Premium</span>
+                            </div>
+
+                            <div class="space-y-1">
+                                <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl">${p.name}</h3>
+                                <div class="flex items-center gap-1">${starsMarkup}</div>
+                            </div>
+
+                            <p class="text-xs text-slate-500 leading-relaxed">${p.desc}</p>
+                            
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                ${tagsMarkup}
+                            </div>
+                        </div>
+
+                        <!-- Card CTA -->
+                        <div class="p-6 pt-0">
+                            <a href="#tu-van" class="w-full bg-slate-50 hover:bg-brandBlue hover:text-white border border-slate-100 hover:border-brandBlue text-brandBlue-dark text-xs font-bold py-3 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="info" class="w-4 h-4"></i> Đăng Ký Tư Vấn Ngay
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+            
+            // Reinitialize Lucide Icons for dynamic content
+            lucide.createIcons();
+        }
+
+        // Initialize default view
+        filterProducts('be');
+
+
+        // ----------------- NUTRITION COMPARISON TABLE (MODAL DIALOGUE) -----------------
+        const nutritionDetails = {
+            'sure-gold': [
+                { key: 'Năng lượng', value: '449', unit: 'kcal' },
+                { key: 'Chất đạm (Protein)', value: '10.1', unit: 'g' },
+                { key: 'Chất béo (Lipid)', value: '16.2', unit: 'g' },
+                { key: 'PUFA (Chất béo không no)', value: '1.55', unit: 'g' },
+                { key: 'MUFA (Chất béo không no)', value: '5.38', unit: 'g' },
+                { key: 'Chất xơ hòa tan (FOS/Inulin)', value: '4.00', unit: 'g' },
+                { key: 'Sữa non (Kháng thể IgG)', value: 'Có bổ sung cao', unit: 'mg' },
+                { key: 'Canxi', value: '689', unit: 'mg' },
+                { key: 'DHA / Omega 3', value: 'Cao cấp hạt óc chó', unit: 'mg' }
+            ],
+            'canxi': [
+                { key: 'Năng lượng', value: '443', unit: 'kcal' },
+                { key: 'Menaquinone-7 (Vitamin K2)', value: '16', unit: 'µg' },
+                { key: 'Glucosamine Sulphate', value: '206', unit: 'mg' },
+                { key: 'Canxi', value: '615', unit: 'mg' },
+                { key: 'Photpho', value: '341', unit: 'mg' },
+                { key: 'Lysine', value: '312', unit: 'mg' },
+                { key: 'Chất xơ hòa tan (FOS/Inulin)', value: '2.00', unit: 'g' }
+            ],
+            'gain': [
+                { key: 'Năng lượng', value: '450', unit: 'kcal' },
+                { key: 'Protein chất lượng cao', value: '10', unit: 'g' },
+                { key: 'Chất béo dồi dào', value: '16.4', unit: 'g' },
+                { key: 'Chất xơ FOS/Inulin', value: '3', unit: 'g' },
+                { key: 'Canxi', value: '594', unit: 'mg' },
+                { key: 'Kẽm', value: '1.96', unit: 'mg' },
+                { key: 'Đồng', value: '168', unit: 'µg' }
+            ],
+            'mama': [
+                { key: 'Năng lượng', value: '423.5', unit: 'kcal' },
+                { key: 'Chất đạm (Protein)', value: '12.7', unit: 'g' },
+                { key: 'DHA hỗ trợ thai nhi', value: '25.4', unit: 'mg' },
+                { key: 'Axit Folic phòng dị tật', value: '113', unit: 'µg' },
+                { key: 'Sắt tốt cho thai kỳ', value: '5.3', unit: 'mg' },
+                { key: 'Canxi', value: '591', unit: 'mg' }
+            ]
+        };
+
+        function openNutritionModal() {
+            document.getElementById('nutrition-modal').classList.remove('hidden');
+            switchModalTab('sure-gold');
+        }
+
+        function closeNutritionModal() {
+            document.getElementById('nutrition-modal').classList.add('hidden');
+        }
+
+        function switchModalTab(tabId) {
+            // Reset active styles
+            const tabs = ['tab-sure-gold', 'tab-canxi', 'tab-gain', 'tab-mama'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(t);
+                if(btn) {
+                    btn.className = 'bg-slate-100 text-slate-600 text-xs font-semibold px-3 py-2 rounded-lg';
+                }
+            });
+
+            // Set active
+            const currentTab = document.getElementById(`tab-${tabId}`);
+            if(currentTab) {
+                currentTab.className = 'bg-brandBlue text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm';
+            }
+
+            // Render table rows
+            const rowsData = nutritionDetails[tabId] || [];
+            const tbody = document.getElementById('nutrition-table-body');
+            tbody.innerHTML = '';
+
+            rowsData.forEach(row => {
+                const tr = `
+                    <tr class="hover:bg-slate-50/50">
+                        <td class="px-4 py-3 font-semibold text-slate-800">${row.key}</td>
+                        <td class="px-4 py-3 text-center font-bold text-brandBlue">${row.value}</td>
+                        <td class="px-4 py-3 text-center text-slate-400">${row.unit}</td>
+                    </tr>
+                `;
+                tbody.insertAdjacentHTML('beforeend', tr);
+            });
+        }
+
+
+        // ----------------- ANIME PLAYLIST SIMULATION -----------------
+        function changeEpisode(epId, title, desc) {
+            document.getElementById('screen-title').innerText = title;
+            document.getElementById('screen-desc').innerText = desc;
+            
+            // Highlight active playlist item
+            const playlistBtns = document.querySelectorAll('.playlist-btn');
+            playlistBtns.forEach(btn => {
+                btn.className = 'playlist-btn w-full text-left p-3 rounded-xl hover:bg-slate-800 transition-all flex items-center gap-3 border border-transparent';
+            });
+
+            // Set event target active visual (simulate active look)
+            event.currentTarget.className = 'playlist-btn w-full text-left p-3 rounded-xl bg-brandBlue/30 border border-brandBlue/50 transition-all flex items-center gap-3';
+        }
+
+        function playSimulation() {
+            const screen = document.getElementById('movie-screen');
+            screen.innerHTML = `
+                <div class="space-y-4 py-8">
+                    <span class="text-7xl animate-spin inline-block">⏳</span>
+                    <p class="text-sm font-bold text-slate-200">Đang tải và đồng bộ dữ liệu hoạt hình tốc độ cao...</p>
+                    <div class="w-48 bg-slate-800 h-2 rounded-full mx-auto overflow-hidden">
+                        <div class="bg-brandGold h-full w-2/3 animate-pulse rounded-full"></div>
+                    </div>
+                    <span class="block text-[11px] text-slate-400">Tập phim bản quyền đang được mô phỏng. Bật loa để sẵn sàng xem.</span>
+                </div>
+            `;
+
+            setTimeout(() => {
+                screen.innerHTML = `
+                    <div class="space-y-4 py-8 text-center">
+                        <span class="text-7xl">⚡🦁🎬</span>
+                        <h4 class="text-lg font-bold text-brandGold">Trình Phá Hoạt Hình Wintop Thức Tỉnh!</h4>
+                        <p class="text-xs text-slate-300 max-w-sm mx-auto">Cảm ơn mẹ và các bé đang trải nghiệm nội dung giáo dục kĩ năng sống của Wintop. Chúc các bé ăn ngoan chóng lớn!</p>
+                        <button onclick="resetAnimePlayer()" class="text-xs text-brandBlue hover:underline bg-white font-bold px-4 py-1.5 rounded-full inline-block mt-2">Xem lại danh sách</button>
+                    </div>
+                `;
+            }, 3000);
+        }
+
+        function resetAnimePlayer() {
+            const screen = document.getElementById('movie-screen');
+            screen.innerHTML = `
+                <span class="text-6xl animate-bounce inline-block">🦁</span>
+                <h4 id="screen-title" class="text-xl font-extrabold">Đội Trưởng Sư Tử Leo - Tập 1</h4>
+                <p id="screen-desc" class="text-xs text-slate-400 max-w-md mx-auto">Trận chiến đầu tiên của Leo chống lại bóng tối của Kẻ Hủy Diệt để bảo vệ nguồn Dinh Dưỡng Vàng cho thế giới muông thú.</p>
+                <button onclick="playSimulation()" class="bg-brandGold text-brandBlue-dark hover:bg-amber-500 font-bold px-6 py-2.5 rounded-full text-xs flex items-center justify-center gap-2 mx-auto transition-transform active:scale-95 mt-4">
+                    <i data-lucide="play" class="w-4 h-4 fill-brandBlue-dark"></i> BẮT ĐẦU XEM PHIM
+                </button>
+            `;
+            lucide.createIcons();
+        }
+
+
+        // ----------------- LUCKY WHEEL INTERACTIVE SYSTEM -----------------
+        let canSpin = true;
+        function spinWheel() {
+            if(!canSpin) return;
+            canSpin = false;
+
+            const wheel = document.getElementById('lucky-wheel');
+            const resultBox = document.getElementById('wheel-status-box');
+            const resultText = document.getElementById('wheel-result-text');
+
+            // Reset wheel rotation
+            wheel.style.transition = 'none';
+            wheel.style.transform = 'rotate(0deg)';
+
+            // Trigger reflow to apply reset instantly
+            wheel.offsetHeight;
+
+            // Generate random award degree
+            const randomAwardDeg = Math.floor(Math.random() * 360) + 1440; // ít nhất 4 vòng quay
+            wheel.style.transition = 'transform 4s cubic-bezier(0.1, 0.8, 0.1, 1)';
+            wheel.style.transform = `rotate(${randomAwardDeg}deg)`;
+
+            // Simulated prizes
+            const gifts = [
+                'Hộp sữa uống thử Wintop miễn phí 🎁',
+                'Voucher ưu đãi giảm 200k khi mua cả thùng 🎫',
+                'Cẩm nang dinh dưỡng bỉm sữa độc quyền 📚',
+                'Mã dự thưởng Xe máy điện Vinfast Evo 🏍️'
+            ];
+
+            setTimeout(() => {
+                const randomGift = gifts[Math.floor(Math.random() * gifts.length)];
+                resultBox.classList.remove('hidden');
+                resultText.innerText = `Chúc mừng bạn trúng: ${randomGift}`;
+                canSpin = true;
+            }, 4200);
+        }
+
+
+        // ----------------- FORM SUBMISSIONS -----------------
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const successBox = document.getElementById('contact-success-box');
+            successBox.classList.remove('hidden');
+            successBox.classList.add('flex');
+            
+            // Reset form fields
+            document.getElementById('contact-form').reset();
+            
+            // Re-render check icon inside success box
+            lucide.createIcons();
+            
+            // Auto hide after 8s
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 8000);
+        }
+
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const successMsg = document.getElementById('newsletter-success-msg');
+            successMsg.classList.remove('hidden');
+            event.target.reset();
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
